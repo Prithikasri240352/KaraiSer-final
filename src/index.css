@@ -1,0 +1,527 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* ============================================================
+   KARAISER FLOOD INTELLIGENT SYSTEM — REFERENCE DESIGN SYSTEM
+   Deep Pine Teal Cover (#06241E -> #0B3B34 -> #125E53)
+   Crisp White (#FFFFFF) & Soft Mint-Mist (#F3F9F7) Light Workspace
+   Mint-Ice Panels (#E8F5F1 / #D8EFE8) & Jade Teal Accents (#14967F / #2EC4A6)
+   Typography: Outfit (Display) + Plus Jakarta Sans (Body) + JetBrains Mono (Tabular)
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* ── Light Workspace Surfaces ── */
+    --ks-canvas:          #f3f9f7;
+    --ks-canvas-alt:      #e8f5f1;
+    --ks-surface:         #ffffff;
+    --ks-surface-soft:    #f7fbf9;
+    --ks-surface-mint:    #e8f5f1;
+    --ks-surface-mint-hi: #d8efe8;
+    --ks-border:          rgba(20, 150, 127, 0.22);
+    --ks-border-subtle:   rgba(11, 59, 52, 0.09);
+
+    /* ── Pine & Jade-Teal Accent System ── */
+    --ks-pine-deep:       #06241e;
+    --ks-pine:            #0b3b34;
+    --ks-pine-mid:        #125e53;
+    --ks-jade:            #0f766e;
+    --ks-teal:            #14967f;
+    --ks-mint-bright:     #2ec4a6;
+    --ks-mint-soft:       #c8e6df;
+
+    /* ── Typography Colors (WCAG AA) ── */
+    --ks-white:           #ffffff;
+    --ks-ink:             #0f2420;
+    --ks-ink-body:        #3d5752;
+    --ks-ink-muted:       #5c7671;
+    --ks-ink-dim:         #6e8782;
+
+    /* ── Fonts ── */
+    --font-display:       'Outfit', system-ui, sans-serif;
+    --font-sans:          'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono:          'JetBrains Mono', ui-monospace, monospace;
+
+    /* ── Easing ── */
+    --ease-expo-out:      cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--ks-canvas);
+    color: var(--ks-ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    color: var(--ks-ink);
+  }
+
+  h3, h4, h5 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+    color: var(--ks-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ks-teal);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgba(46, 196, 166, 0.25);
+    color: #06241e;
+  }
+}
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+.font-display { font-family: var(--font-display); }
+.font-sans    { font-family: var(--font-sans); }
+.font-mono    { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+.ks-label {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ks-jade);
+}
+
+.ks-text-emerald {
+  color: var(--ks-teal);
+}
+
+/* ============================================================
+   REFERENCE SIGNATURES — PINE COVER, MINT-ICE PANELS, HEXAGONS, RIBBONS, DOTS
+   ============================================================ */
+.ks-cover-hero {
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 18%, rgba(46, 196, 166, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 65% at 88% 82%, rgba(18, 94, 83, 0.45) 0%, transparent 65%),
+    linear-gradient(135deg, #06241e 0%, #0b3b34 52%, #125e53 100%);
+}
+
+.ks-hero-gradient {
+  background:
+    radial-gradient(ellipse 65% 55% at 10% 10%, rgba(46, 196, 166, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 60% at 90% 88%, rgba(20, 150, 127, 0.11) 0%, transparent 60%),
+    linear-gradient(160deg, #ffffff 0%, #f3f9f7 54%, #e8f5f1 100%);
+}
+
+.ks-pill-bar {
+  background: linear-gradient(90deg, #2ec4a6 0%, #14967f 100%);
+  border-radius: 9999px;
+}
+
+.ks-heading-rule {
+  height: 3px;
+  width: 68px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2ec4a6 0%, #14967f 100%);
+}
+
+.ks-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 150, 127, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 150, 127, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Corner dot-matrix pattern matching reference Slides 1, 2, 6 */
+.ks-dot-matrix {
+  background-image: radial-gradient(rgba(46, 196, 166, 0.42) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+.ks-dot-matrix-dark {
+  background-image: radial-gradient(rgba(200, 230, 223, 0.34) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+/* Diagonal hatched stripe block (Slide 2 motif) */
+.ks-hatched-teal {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(20, 150, 127, 0.18),
+    rgba(20, 150, 127, 0.18) 2px,
+    transparent 2px,
+    transparent 9px
+  );
+}
+
+/* Hexagonal jade-teal icon container (Slides 3, 6, 7, 8, 9) */
+.ks-hex-badge {
+  clip-path: polygon(25% 3%, 75% 3%, 98% 50%, 75% 97%, 25% 97%, 2% 50%);
+  background: linear-gradient(135deg, #2ec4a6 0%, #14967f 55%, #0f766e 100%);
+}
+
+.ks-hex-badge-soft {
+  clip-path: polygon(25% 3%, 75% 3%, 98% 50%, 75% 97%, 25% 97%, 2% 50%);
+  background: linear-gradient(135deg, #d8efe8 0%, #e8f5f1 100%);
+}
+
+/* Chevron-ended horizontal capability strip (Slide 7 motif) */
+.ks-chevron-strip {
+  clip-path: polygon(0% 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 0% 100%);
+}
+
+/* ============================================================
+   CARD STYLES — CRISP WHITE & MINT-ICE SURFACES
+   ============================================================ */
+.ks-card {
+  background-color: var(--ks-surface);
+  border: 1px solid var(--ks-border-subtle);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(11, 59, 52, 0.04);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms var(--ease-expo-out);
+}
+
+.ks-card:hover {
+  border-color: rgba(20, 150, 127, 0.34);
+  box-shadow: 0 12px 28px rgba(11, 59, 52, 0.08);
+}
+
+.ks-glass {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(20, 150, 127, 0.22);
+  border-radius: 22px;
+  box-shadow:
+    0 24px 60px rgba(6, 36, 30, 0.12),
+    0 4px 16px rgba(11, 59, 52, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.ks-glass-card {
+  background: #ffffff;
+  border: 1px solid rgba(11, 59, 52, 0.09);
+  border-radius: 18px;
+  box-shadow:
+    0 6px 20px rgba(11, 59, 52, 0.04),
+    0 1px 3px rgba(11, 59, 52, 0.03);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms var(--ease-expo-out);
+}
+
+.ks-glass-card:hover {
+  border-color: rgba(20, 150, 127, 0.3);
+  box-shadow:
+    0 14px 32px rgba(11, 59, 52, 0.08),
+    0 2px 6px rgba(11, 59, 52, 0.04);
+}
+
+.ks-card-interactive:hover {
+  transform: translateY(-2px);
+}
+
+/* Mint-Ice Reference Card (Slides 4, 5, 7) */
+.ks-mint-panel {
+  background: linear-gradient(160deg, #e8f5f1 0%, #f3f9f7 100%);
+  color: var(--ks-ink);
+  border: 1px solid rgba(20, 150, 127, 0.2);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(15, 118, 110, 0.06);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms var(--ease-expo-out);
+}
+
+.ks-mint-panel:hover {
+  border-color: rgba(20, 150, 127, 0.4);
+  box-shadow: 0 14px 30px rgba(15, 118, 110, 0.11);
+}
+
+.ks-cream {
+  background: linear-gradient(155deg, #ffffff 0%, #e8f5f1 100%);
+  color: var(--ks-ink);
+  border: 1px solid rgba(20, 150, 127, 0.22);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(15, 118, 110, 0.07);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms var(--ease-expo-out);
+}
+
+.ks-cream:hover {
+  border-color: rgba(20, 150, 127, 0.42);
+  box-shadow: 0 14px 34px rgba(15, 118, 110, 0.12);
+}
+
+.ks-cream-inset {
+  background-color: #f3f9f7;
+  color: var(--ks-ink);
+  border: 1px solid rgba(20, 150, 127, 0.18);
+  border-radius: 14px;
+}
+
+/* Deep Pine-Teal Feature Surface (high-emphasis KPI card matching reference Slide 1) */
+.ks-emerald-surface {
+  background: linear-gradient(135deg, #0b3b34 0%, #125e53 60%, #14967f 100%);
+  color: #ffffff;
+  border: 1px solid rgba(46, 196, 166, 0.28);
+  border-radius: 18px;
+  box-shadow: 0 12px 28px rgba(11, 59, 52, 0.22);
+  transition:
+    transform 200ms var(--ease-expo-out),
+    box-shadow 200ms ease,
+    filter 200ms ease;
+}
+
+.ks-emerald-surface:hover {
+  box-shadow: 0 18px 36px rgba(11, 59, 52, 0.28);
+}
+
+/* ============================================================
+   BUTTONS — REFERENCE MINT-TEAL CTA & PINE-TEAL CAPSULES
+   ============================================================ */
+.ks-btn-primary {
+  background: linear-gradient(135deg, #14967f 0%, #0f766e 65%, #0b3b34 100%);
+  color: #ffffff;
+  border: 1px solid rgba(15, 118, 110, 0.35);
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.24);
+  transition:
+    filter 160ms ease,
+    transform 160ms var(--ease-expo-out),
+    box-shadow 160ms ease;
+}
+
+.ks-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(15, 118, 110, 0.32);
+}
+
+.ks-btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Slide 1 Signature Mint-Teal Hero Pill Button with Dark Pine Text */
+.ks-btn-hero-mint {
+  background: linear-gradient(135deg, #34d3b3 0%, #2ec4a6 100%);
+  color: #06241e;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 28px rgba(46, 196, 166, 0.34);
+  transition:
+    filter 160ms ease,
+    transform 160ms var(--ease-expo-out),
+    box-shadow 160ms ease;
+}
+
+.ks-btn-hero-mint:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(46, 196, 166, 0.42);
+}
+
+.ks-btn-hero-mint:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.ks-btn-outline {
+  background-color: #ffffff;
+  color: var(--ks-ink);
+  border: 1px solid rgba(11, 59, 52, 0.16);
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms var(--ease-expo-out);
+}
+
+.ks-btn-outline:hover:not(:disabled) {
+  background-color: #e8f5f1;
+  border-color: #14967f;
+  color: #0b3b34;
+  box-shadow: 0 4px 12px rgba(20, 150, 127, 0.12);
+  transform: translateY(-1px);
+}
+
+.ks-btn-outline:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.ks-btn-light-outline {
+  background-color: #ffffff;
+  color: var(--ks-ink);
+  border: 1px solid rgba(11, 59, 52, 0.16);
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  transition: all 160ms var(--ease-expo-out);
+}
+
+.ks-btn-light-outline:hover:not(:disabled) {
+  border-color: var(--ks-teal);
+  color: var(--ks-pine);
+  background-color: #e8f5f1;
+  transform: translateY(-1px);
+}
+
+.ks-btn-emerald-outline {
+  background-color: #e8f5f1;
+  color: #0b3b34;
+  border: 1px solid rgba(20, 150, 127, 0.35);
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  transition: all 160ms var(--ease-expo-out);
+}
+
+.ks-btn-emerald-outline:hover:not(:disabled) {
+  background: linear-gradient(135deg, #14967f 0%, #0f766e 100%);
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(20, 150, 127, 0.24);
+}
+
+/* ============================================================
+   FORM INPUTS (LIGHT THEME)
+   ============================================================ */
+.ks-input {
+  background-color: #ffffff;
+  border: 1px solid rgba(11, 59, 52, 0.16);
+  border-radius: 12px;
+  color: var(--ks-ink);
+  font-family: var(--font-sans);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.ks-input::placeholder {
+  color: var(--ks-ink-dim);
+}
+
+.ks-input:hover:not(:focus) {
+  border-color: rgba(20, 150, 127, 0.45);
+}
+
+.ks-input:focus {
+  outline: none;
+  border-color: var(--ks-teal);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(46, 196, 166, 0.2);
+}
+
+.ks-field-group:focus-within .ks-field-icon {
+  color: var(--ks-teal);
+  transform: scale(1.06);
+}
+
+.ks-field-icon {
+  transition: color 150ms ease, transform 150ms var(--ease-expo-out);
+  color: var(--ks-ink-dim);
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes ksFloatSlow {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50%       { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes ksAmbientDrift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%       { transform: translate3d(10px, -8px, 0); }
+}
+
+@keyframes ksRouteFlow {
+  0%   { stroke-dashoffset: 28; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.ks-float-slow    { animation: ksFloatSlow 7s ease-in-out infinite; will-change: transform; }
+.ks-ambient-drift { animation: ksAmbientDrift 16s ease-in-out infinite; will-change: transform; }
+.ks-route-flow    { stroke-dasharray: 9 5; animation: ksRouteFlow 1.2s linear infinite; }
+
+/* ============================================================
+   SCROLLBAR (LIGHT THEME)
+   ============================================================ */
+::-webkit-scrollbar       { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: #e8f5f1; }
+::-webkit-scrollbar-thumb { background: rgba(20, 150, 127, 0.35); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ks-teal); }
+
+/* ============================================================
+   LEAFLET — LIGHT MAP INTEGRATION
+   ============================================================ */
+.leaflet-container {
+  background-color: #e8f5f1;
+  font-family: var(--font-sans);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background-color: #ffffff;
+  color: #0f2420;
+  border: 1px solid rgba(20, 150, 127, 0.25);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(11, 59, 52, 0.16);
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #3d5752 !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a { color: var(--ks-jade) !important; }
+
+/* ============================================================
+   PRINT + REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .ks-float-slow,
+  .ks-ambient-drift,
+  .ks-route-flow {
+    animation: none !important;
+  }
+  .ks-card, .ks-glass-card, .ks-cream, .ks-mint-panel, .ks-emerald-surface,
+  .ks-btn-primary, .ks-btn-hero-mint, .ks-btn-outline, .ks-btn-light-outline, .ks-btn-emerald-outline, .ks-input {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  body { background: #ffffff !important; color: #0f2420 !important; }
+  .no-print { display: none !important; }
+}

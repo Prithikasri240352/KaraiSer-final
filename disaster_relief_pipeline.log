@@ -1,0 +1,201 @@
+2026-12-03 14:49:34,720 - __main__ - INFO - ================================================================================
+2026-12-03 14:49:34,721 - __main__ - INFO - PHASE 1: PostgreSQL+PostGIS Setup
+2026-12-03 14:49:34,722 - __main__ - INFO - ================================================================================
+2026-12-03 14:49:38,830 - db.connector - WARNING - PostGIS not available (connection to server at "localhost" (::1), port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+) � running in offline mode.
+2026-12-03 14:49:38,832 - __main__ - WARNING - PostgreSQL not available � running in OFFLINE mode
+2026-12-03 14:49:38,832 - __main__ - WARNING - Spatial features and PostGIS optimizations will be disabled
+2026-12-03 14:49:38,832 - __main__ - INFO - 
+================================================================================
+2026-12-03 14:49:38,832 - __main__ - INFO - PHASE 2: Data Loading & Inspection
+2026-12-03 14:49:38,833 - __main__ - INFO - ================================================================================
+2026-12-03 14:49:38,833 - __main__ - ERROR - Flood-0.csv not found in current directory
+2026-12-03 14:49:38,833 - __main__ - ERROR - Data loading failed
+2026-12-03 14:50:35,806 - __main__ - INFO - ================================================================================
+2026-12-03 14:50:35,807 - __main__ - INFO -    DISASTER RELIEF ML PIPELINE
+2026-12-03 14:50:35,807 - __main__ - INFO -    PostgreSQL + PostGIS + XGBoost + PSO
+2026-12-03 14:50:35,808 - __main__ - INFO - ================================================================================
+2026-12-03 14:50:35,808 - __main__ - INFO - ================================================================================
+2026-12-03 14:50:35,808 - __main__ - INFO - PHASE 1: PostgreSQL+PostGIS Setup
+2026-12-03 14:50:35,808 - __main__ - INFO - ================================================================================
+2026-12-03 14:50:39,944 - db.connector - WARNING - PostGIS not available (connection to server at "localhost" (::1), port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+) — running in offline mode.
+2026-12-03 14:50:39,945 - __main__ - WARNING - PostgreSQL not available — running in OFFLINE mode
+2026-12-03 14:50:39,945 - __main__ - WARNING - Spatial features and PostGIS optimizations will be disabled
+2026-12-03 14:50:39,945 - __main__ - INFO - 
+================================================================================
+2026-12-03 14:50:39,945 - __main__ - INFO - PHASE 2: Data Loading & Inspection
+2026-12-03 14:50:39,945 - __main__ - INFO - ================================================================================
+2026-12-03 14:50:39,945 - __main__ - ERROR - Flood-0.csv not found in current directory
+2026-12-03 14:50:39,945 - __main__ - ERROR - Data loading failed
+2026-12-03 14:51:33,769 - __main__ - INFO - ================================================================================
+2026-12-03 14:51:33,769 - __main__ - INFO -    DISASTER RELIEF ML PIPELINE
+2026-12-03 14:51:33,769 - __main__ - INFO -    PostgreSQL + PostGIS + XGBoost + PSO
+2026-12-03 14:51:33,769 - __main__ - INFO - ================================================================================
+2026-12-03 14:51:33,769 - __main__ - INFO - ================================================================================
+2026-12-03 14:51:33,770 - __main__ - INFO - PHASE 1: PostgreSQL+PostGIS Setup
+2026-12-03 14:51:33,770 - __main__ - INFO - ================================================================================
+2026-12-03 14:51:37,872 - db.connector - WARNING - PostGIS not available (connection to server at "localhost" (::1), port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+) — running in offline mode.
+2026-12-03 14:51:37,872 - __main__ - WARNING - PostgreSQL not available — running in OFFLINE mode
+2026-12-03 14:51:37,872 - __main__ - WARNING - Spatial features and PostGIS optimizations will be disabled
+2026-12-03 14:51:37,872 - __main__ - INFO - 
+================================================================================
+2026-12-03 14:51:37,873 - __main__ - INFO - PHASE 2: Data Loading & Inspection
+2026-12-03 14:51:37,873 - __main__ - INFO - ================================================================================
+2026-12-03 14:51:37,899 - ai_engine.preprocessor - INFO - Loaded flood sensor data: 40 rows, 7 cols
+2026-12-03 14:51:37,900 - ai_engine.preprocessor - INFO - Loaded WFS census: 33 layers
+2026-12-03 14:51:37,912 - __main__ - ERROR - Pipeline failed: "None of [Index(['Sl. No.', 'WLVL (cm)'], dtype='object')] are in the [columns]"
+Traceback (most recent call last):
+  File "C:\Users\prith\OneDrive\Desktop\KaraiSer-final\disaster_relief_system\main_pipeline.py", line 412, in run
+    if not self.load_and_inspect_data():
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\prith\OneDrive\Desktop\KaraiSer-final\disaster_relief_system\main_pipeline.py", line 146, in load_and_inspect_data
+    inspector.print_report(info, self.flood_df)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prith\OneDrive\Desktop\KaraiSer-final\disaster_relief_system\utils\data_inspector.py", line 113, in print_report
+    print(df[numeric_cols].describe().to_string())
+          ~~^^^^^^^^^^^^^^
+  File "C:\Users\prith\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\frame.py", line 4108, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\prith\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\indexes\base.py", line 6200, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prith\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\indexes\base.py", line 6249, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['Sl. No.', 'WLVL (cm)'], dtype='object')] are in the [columns]"
+2026-12-03 14:52:07,446 - __main__ - INFO - ================================================================================
+2026-12-03 14:52:07,446 - __main__ - INFO -    DISASTER RELIEF ML PIPELINE
+2026-12-03 14:52:07,447 - __main__ - INFO -    PostgreSQL + PostGIS + XGBoost + PSO
+2026-12-03 14:52:07,447 - __main__ - INFO - ================================================================================
+2026-12-03 14:52:07,447 - __main__ - INFO - ================================================================================
+2026-12-03 14:52:07,448 - __main__ - INFO - PHASE 1: PostgreSQL+PostGIS Setup
+2026-12-03 14:52:07,448 - __main__ - INFO - ================================================================================
+2026-12-03 14:52:11,565 - db.connector - WARNING - PostGIS not available (connection to server at "localhost" (::1), port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+) — running in offline mode.
+2026-12-03 14:52:11,567 - __main__ - WARNING - PostgreSQL not available — running in OFFLINE mode
+2026-12-03 14:52:11,567 - __main__ - WARNING - Spatial features and PostGIS optimizations will be disabled
+2026-12-03 14:52:11,567 - __main__ - INFO - 
+================================================================================
+2026-12-03 14:52:11,567 - __main__ - INFO - PHASE 2: Data Loading & Inspection
+2026-12-03 14:52:11,567 - __main__ - INFO - ================================================================================
+2026-12-03 14:52:11,613 - ai_engine.preprocessor - INFO - Loaded flood sensor data: 40 rows, 7 cols
+2026-12-03 14:52:11,618 - ai_engine.preprocessor - INFO - Loaded WFS census: 33 layers
+2026-12-03 14:52:11,619 - __main__ - INFO - ✓ Data loaded: 40 flood sensor records
+2026-12-03 14:52:11,619 - __main__ - INFO - 
+================================================================================
+2026-12-03 14:52:11,620 - __main__ - INFO - PHASE 3: Preprocessing & Feature Engineering
+2026-12-03 14:52:11,620 - __main__ - INFO - ================================================================================
+2026-12-03 14:52:11,623 - ai_engine.preprocessor - WARNING - LEAKAGE RISK: sl._no. is unique identifier
+2026-12-03 14:52:11,627 - ai_engine.preprocessor - INFO - Dropping leakage columns: ['sl._no.', 'flood_severity']
+2026-12-03 14:52:11,629 - ai_engine.preprocessor - INFO - Spatial features disabled or PostGIS unavailable
+2026-12-03 14:52:11,632 - ai_engine.preprocessor - INFO - Prepared dataset: 40 samples, 2 features (1 numeric, 1 categorical)
+2026-12-03 14:52:11,632 - ai_engine.preprocessor - INFO - Target classes: {'green': np.int64(13), 'orange': np.int64(9), 'red': np.int64(18)}
+2026-12-03 14:52:11,637 - __main__ - INFO - ✓ Train set: 32 samples
+2026-12-03 14:52:11,638 - __main__ - INFO - ✓ Test set:  8 samples
+2026-12-03 14:52:11,638 - __main__ - INFO - 
+================================================================================
+2026-12-03 14:52:11,638 - __main__ - INFO - PHASE 4: ML Red Zone Classification Training
+2026-12-03 14:52:11,638 - __main__ - INFO - ================================================================================
+2026-12-03 14:52:11,671 - ai_engine.preprocessor - INFO - Class imbalance detected (0.47) — applying SMOTE
+2026-12-03 14:52:11,675 - ai_engine.preprocessor - WARNING - SMOTE failed ("sampling_strategy" can be a float only when the type of target is binary. For multi-class, use a dict.) — using original data
+2026-12-03 14:52:11,679 - ai_engine.model_trainer - INFO - Loaded 5 baseline models: ['XGBoost', 'LightGBM', 'CatBoost', 'RandomForest', 'SVM_RBF']
+2026-12-03 14:52:11,679 - ai_engine.model_trainer - INFO - Training XGBoost...
+2026-12-03 14:52:28,635 - ai_engine.model_trainer - INFO - XGBoost → Accuracy: 0.9333 (±0.0816), F1: 0.8844 (±0.1580), ROC-AUC: 1.0000 (±0.0000)
+2026-12-03 14:52:28,637 - ai_engine.model_trainer - INFO - Training LightGBM...
+2026-12-03 14:52:34,837 - ai_engine.model_trainer - INFO - LightGBM → Accuracy: 0.4714 (±0.0350), F1: 0.2133 (±0.0109), ROC-AUC: 0.5000 (±0.0000)
+2026-12-03 14:52:34,837 - ai_engine.model_trainer - INFO - Training CatBoost...
+2026-12-03 14:52:38,739 - ai_engine.model_trainer - ERROR - Failed to train CatBoost: catboost/private/libs/options/catboost_options.cpp:795: Error: default bootstrap type (bayesian) doesn't support 'subsample' option
+2026-12-03 14:52:38,740 - ai_engine.model_trainer - INFO - Training RandomForest...
+2026-12-03 14:52:49,351 - ai_engine.model_trainer - INFO - RandomForest → Accuracy: 0.8524 (±0.1281), F1: 0.7454 (±0.2092), ROC-AUC: 1.0000 (±0.0000)
+2026-12-03 14:52:49,351 - ai_engine.model_trainer - INFO - Training SVM_RBF...
+2026-12-03 14:52:55,204 - ai_engine.model_trainer - INFO - SVM_RBF → Accuracy: 0.7238 (±0.1006), F1: 0.6005 (±0.1472), ROC-AUC: 0.9037 (±0.0496)
+2026-12-03 14:52:55,205 - ai_engine.model_trainer - INFO - Best single model: XGBoost (0.8844)
+2026-12-03 14:52:55,206 - ai_engine.model_trainer - INFO - Building ensemble from 4 models: ['XGBoost', 'LightGBM', 'RandomForest', 'SVM_RBF']
+2026-12-03 14:53:00,235 - ai_engine.model_trainer - INFO - Training Ensemble...
+2026-12-03 14:53:05,707 - ai_engine.model_trainer - INFO - Ensemble → Accuracy: 0.9000 (±0.0816), F1: 0.8083 (±0.1749), ROC-AUC: 1.0000 (±0.0000)
+2026-12-03 14:53:05,725 - ai_engine.model_trainer - INFO - Saved XGBoost to models\XGBoost_v1.pkl
+2026-12-03 14:53:05,732 - ai_engine.model_trainer - INFO - Saved LightGBM to models\LightGBM_v1.pkl
+2026-12-03 14:53:05,736 - ai_engine.model_trainer - INFO - Saved CatBoost to models\CatBoost_v1.pkl
+2026-12-03 14:53:05,769 - ai_engine.model_trainer - INFO - Saved RandomForest to models\RandomForest_v1.pkl
+2026-12-03 14:53:05,774 - ai_engine.model_trainer - INFO - Saved SVM_RBF to models\SVM_RBF_v1.pkl
+2026-12-03 14:53:05,860 - ai_engine.model_trainer - INFO - Saved Ensemble to models\Ensemble_v1.pkl
+2026-12-03 14:53:05,866 - __main__ - INFO - ✓ Model training complete
+2026-12-03 14:53:05,867 - __main__ - INFO - 
+================================================================================
+2026-12-03 14:53:05,867 - __main__ - INFO - PHASE 5: Test Set Evaluation
+2026-12-03 14:53:05,867 - __main__ - INFO - ================================================================================
+2026-12-03 14:53:06,563 - __main__ - INFO - 
+📊 TEST SET RESULTS:
+2026-12-03 14:53:06,563 - __main__ - INFO - ────────────────────────────────────────────────────────────────────────────────
+2026-12-03 14:53:06,564 - __main__ - INFO - 
+XGBoost:
+2026-12-03 14:53:06,564 - __main__ - INFO -   Accuracy:  1.0000
+2026-12-03 14:53:06,564 - __main__ - INFO -   F1-Macro:  1.0000
+2026-12-03 14:53:06,564 - __main__ - INFO -   ROC-AUC:   1.0000
+2026-12-03 14:53:06,564 - __main__ - INFO - 
+LightGBM:
+2026-12-03 14:53:06,564 - __main__ - INFO -   Accuracy:  0.3750
+2026-12-03 14:53:06,565 - __main__ - INFO -   F1-Macro:  0.1818
+2026-12-03 14:53:06,565 - __main__ - INFO -   ROC-AUC:   0.5000
+2026-12-03 14:53:06,565 - __main__ - INFO - 
+RandomForest:
+2026-12-03 14:53:06,565 - __main__ - INFO -   Accuracy:  0.8750
+2026-12-03 14:53:06,565 - __main__ - INFO -   F1-Macro:  0.8413
+2026-12-03 14:53:06,565 - __main__ - INFO -   ROC-AUC:   1.0000
+2026-12-03 14:53:06,565 - __main__ - INFO - 
+SVM_RBF:
+2026-12-03 14:53:06,566 - __main__ - INFO -   Accuracy:  0.7500
+2026-12-03 14:53:06,566 - __main__ - INFO -   F1-Macro:  0.5833
+2026-12-03 14:53:06,566 - __main__ - INFO -   ROC-AUC:   1.0000
+2026-12-03 14:53:06,566 - __main__ - INFO - 
+Ensemble:
+2026-12-03 14:53:06,566 - __main__ - INFO -   Accuracy:  1.0000
+2026-12-03 14:53:06,566 - __main__ - INFO -   F1-Macro:  1.0000
+2026-12-03 14:53:06,567 - __main__ - INFO -   ROC-AUC:   1.0000
+2026-12-03 14:53:06,567 - __main__ - INFO - ────────────────────────────────────────────────────────────────────────────────
+2026-12-03 14:53:06,567 - __main__ - INFO - 
+================================================================================
+2026-12-03 14:53:06,567 - __main__ - INFO - PHASE 6: PSO Routing & Shelter Optimization
+2026-12-03 14:53:06,567 - __main__ - INFO - ================================================================================
+2026-12-03 14:53:06,572 - ai_engine.optimizers - INFO - Loaded 30 zones
+2026-12-03 14:53:06,572 - ai_engine.optimizers - INFO - Loaded 10 shelters
+2026-12-03 14:53:06,578 - ai_engine.optimizers - INFO - Distance matrix computed (Euclidean fallback): (30, 10)
+2026-12-03 14:53:06,578 - ai_engine.optimizers - INFO - Swarm initialized: 30 particles, 30 zones, 10 shelters
+2026-12-03 14:53:06,755 - ai_engine.optimizers - INFO - Iteration 20/50 — Best fitness: 5079851.5401
+2026-12-03 14:53:06,928 - ai_engine.optimizers - INFO - Iteration 40/50 — Best fitness: 4788843.0420
+2026-12-03 14:53:07,015 - ai_engine.optimizers - INFO - PSO optimization complete: fitness=4618857.9594, solve_time=0.44s
+2026-12-03 14:53:07,015 - __main__ - INFO - 
+📊 PSO OPTIMIZATION RESULTS:
+2026-12-03 14:53:07,015 - __main__ - INFO - ────────────────────────────────────────────────────────────────────────────────
+2026-12-03 14:53:07,016 - __main__ - INFO - Best Fitness:         4618857.9594
+2026-12-03 14:53:07,016 - __main__ - INFO - Solve Time:           0.44 s
+2026-12-03 14:53:07,017 - __main__ - INFO - Average Distance:     11.17 km
+2026-12-03 14:53:07,017 - __main__ - INFO - Shelters Used:        10 / 10
+2026-12-03 14:53:07,017 - __main__ - INFO - Average Utilization:  111.4%
+2026-12-03 14:53:07,018 - __main__ - INFO - Overflow Count:       7
+2026-12-03 14:53:07,018 - __main__ - INFO - ────────────────────────────────────────────────────────────────────────────────
+2026-12-03 14:53:07,019 - __main__ - INFO - 
+================================================================================
+2026-12-03 14:53:07,019 - __main__ - INFO - PHASE 7: Report Generation
+2026-12-03 14:53:07,019 - __main__ - INFO - ================================================================================
+2026-12-03 14:53:07,027 - utils.report_generator - INFO - Report written to disaster_relief_report_20261203_145307.md
+2026-12-03 14:53:07,028 - __main__ - INFO - ✓ Report generated: disaster_relief_report_20261203_145307.md
+2026-12-03 14:53:07,028 - __main__ - INFO - 
+================================================================================
+2026-12-03 14:53:07,029 - __main__ - INFO - ✓ PIPELINE COMPLETE
+2026-12-03 14:53:07,029 - __main__ - INFO - ================================================================================
+2026-12-03 14:53:07,030 - __main__ - INFO - Total execution time: 59.58 seconds
