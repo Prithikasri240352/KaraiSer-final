@@ -24,3 +24,6 @@ View your app in AI Studio: https://ai.studio/apps/cde7f871-30bc-42a4-80e7-822f5
 The Python offline-first domain modules and three-device simulation are in
 [`offline_relief/`](./offline_relief/README.md). Install their requirements and
 run `python -m pytest offline_relief\tests -v` from the repository root.
+
+## Live Demo
+[Visit KaraiSer](https://karaiser.netlify.app)
